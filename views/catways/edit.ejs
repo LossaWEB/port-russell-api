@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Port de Plaisance Russell - Modifier un catway</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Modifier le catway <%= catway.catwayNumber %></h1>
+    <nav>
+      <ul>
+        <li><a href="/">Accueil</a></li>
+        <li><a href="/dashboard">Tableau de bord</a></li>
+        <li><a href="/catways">Catways (CRUD)</a></li>
+        <li><a href="/logout">Se déconnecter</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>Informations du catway</h2>
+      <p><strong>Numéro :</strong> <%= catway.catwayNumber %></p>
+
+      <form action="/catways/<%= catway.catwayNumber %>/update" method="post" class="catway-form">
+        <div>
+          <label for="catwayType">Type</label>
+          <select id="catwayType" name="catwayType" required>
+            <option value="long" <%= catway.catwayType === 'long' ? 'selected' : '' %>>long</option>
+            <option value="short" <%= catway.catwayType === 'short' ? 'selected' : '' %>>short</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="catwayState">État</label>
+          <input type="text" id="catwayState" name="catwayState" value="<%= catway.catwayState %>" required>
+        </div>
+
+        <button type="submit">Enregistrer les modifications</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

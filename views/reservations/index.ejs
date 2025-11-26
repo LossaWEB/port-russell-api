@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Port de Plaisance Russell - Gestion des réservations</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Gestion des réservations</h1>
+    <nav>
+      <ul>
+        <li><a href="/">Accueil</a></li>
+        <li><a href="/dashboard">Tableau de bord</a></li>
+        <li><a href="/catways">Catways (CRUD)</a></li>
+        <li><a href="/reservations">Réservations (CRUD)</a></li>
+        <li><a href="/logout">Se déconnecter</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>Créer une nouvelle réservation</h2>
+
+      <% if (error) { %>
+        <p class="error"><%= error %></p>
+      <% } %>
+
+      <% if (success) { %>
+        <p class="success"><%= success %></p>
+      <% } %>
+
+      <form action="/reservations/create" method="post" class="reservation-form">
+        <div>
+          <label for="catwayNumber">Catway</label>
+          <select id="catwayNumber" name="catwayNumber" required>
+            <% catways.forEach(function(c) { %>
+              <option value="<%= c.catwayNumber %>">
+                <%= c.catwayNumber %> - <%= c.catwayType %> - <%= c.catwayState %>
+              </option>
+            <% }) %>
+          </select>
+        </div>
+
+        <div>
+          <label for="clientName">Nom du client</label>
+          <input type="text" id="clientName" name="clientName" required>
+        </div>
+
+        <div>
+          <label for="boatName">Nom du bateau</label>
+          <input type="text" id="boatName" name="boatName" required>
+        </div>
+
+        <div>
+          <label for="startDate">Date de début</label>
+          <input type="date" id="startDate" name="startDate" required>
+        </div>
+
+        <div>
+          <label for="endDate">Date de fin</label>
+          <input type="date" id="endDate" name="endDate" required>
+        </div>
+
+        <button type="submit">Créer la réservation</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>Liste des réservations</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Catway</th>
+            <th>Client</th>
+            <th>Bateau</th>
+            <th>Début</th>
+            <th>Fin</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (reservations && reservations.length > 0) { %>
+            <% reservations.forEach(function(resa) { %>
+              <tr>
+                <td><%= resa.catwayNumber %></td>
+                <td><%= resa.clientName %></td>
+                <td><%= resa.boatName %></td>
+                <td><%= resa.startDate.toISOString().substring(0, 10) %></td>
+                <td><%= resa.endDate.toISOString().substring(0, 10) %></td>
+                <td>
+                  <a href="/reservations/<%= resa._id %>/edit">Modifier</a>
+                  |
+                  <form action="/reservations/<%= resa._id %>/delete" method="post" style="display:inline;">
+                    <button type="submit" onclick="return confirm('Supprimer cette réservation ?');">
+                      Supprimer
+                    </button>
+                  </form>
+                </td>
+              </tr>
+            <% }) %>
+          <% } else { %>
+            <tr>
+              <td colspan="6" style="text-align:center;">Aucune réservation trouvée.</td>
+            </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

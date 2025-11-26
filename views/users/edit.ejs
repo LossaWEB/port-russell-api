@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Port de Plaisance Russell - Modifier un utilisateur</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Modifier l'utilisateur</h1>
+    <nav>
+      <ul>
+        <li><a href="/">Accueil</a></li>
+        <li><a href="/dashboard">Tableau de bord</a></li>
+        <li><a href="/users">Utilisateurs (CRUD)</a></li>
+        <li><a href="/logout">Se déconnecter</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>Informations de l'utilisateur</h2>
+
+      <form action="/users/<%= editUser._id %>/update" method="post" class="user-form">
+        <div>
+          <label for="username">Nom d'utilisateur</label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            value="<%= editUser.username %>"
+            required
+          >
+        </div>
+
+        <div>
+          <label for="email">Adresse e-mail</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            value="<%= editUser.email %>"
+            required
+          >
+        </div>
+
+        <div>
+          <label for="password">Nouveau mot de passe (optionnel)</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Laisser vide pour ne pas changer"
+          >
+        </div>
+
+        <button type="submit">Enregistrer les modifications</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

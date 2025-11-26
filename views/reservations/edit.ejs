@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Port de Plaisance Russell - Modifier une réservation</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Modifier une réservation</h1>
+    <nav>
+      <ul>
+        <li><a href="/">Accueil</a></li>
+        <li><a href="/dashboard">Tableau de bord</a></li>
+        <li><a href="/reservations">Réservations (CRUD)</a></li>
+        <li><a href="/logout">Se déconnecter</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>Réservation pour le catway <%= reservation.catwayNumber %></h2>
+
+      <form action="/reservations/<%= reservation._id %>/update" method="post" class="reservation-form">
+        <div>
+          <label for="catwayNumber">Catway</label>
+          <select id="catwayNumber" name="catwayNumber" required>
+            <% catways.forEach(function(c) { %>
+              <option value="<%= c.catwayNumber %>"
+                <%= c.catwayNumber === reservation.catwayNumber ? 'selected' : '' %>>
+                <%= c.catwayNumber %> - <%= c.catwayType %> - <%= c.catwayState %>
+              </option>
+            <% }) %>
+          </select>
+        </div>
+
+        <div>
+          <label for="clientName">Nom du client</label>
+          <input
+            type="text"
+            id="clientName"
+            name="clientName"
+            value="<%= reservation.clientName %>"
+            required
+          >
+        </div>
+
+        <div>
+          <label for="boatName">Nom du bateau</label>
+          <input
+            type="text"
+            id="boatName"
+            name="boatName"
+            value="<%= reservation.boatName %>"
+            required
+          >
+        </div>
+
+        <div>
+          <label for="startDate">Date de début</label>
+          <input
+            type="date"
+            id="startDate"
+            name="startDate"
+            value="<%= reservation.startDate.toISOString().substring(0, 10) %>"
+            required
+          >
+        </div>
+
+        <div>
+          <label for="endDate">Date de fin</label>
+          <input
+            type="date"
+            id="endDate"
+            name="endDate"
+            value="<%= reservation.endDate.toISOString().substring(0, 10) %>"
+            required
+          >
+        </div>
+
+        <button type="submit">Enregistrer les modifications</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

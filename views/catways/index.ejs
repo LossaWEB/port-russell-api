@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Port de Plaisance Russell - Gestion des catways</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Gestion des catways</h1>
+    <nav>
+      <ul>
+        <li><a href="/">Accueil</a></li>
+        <li><a href="/dashboard">Tableau de bord</a></li>
+        <li><a href="/catways">Catways (CRUD)</a></li>
+        <li><a href="/logout">Se déconnecter</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>Créer un nouveau catway</h2>
+
+      <% if (error) { %>
+        <p class="error"><%= error %></p>
+      <% } %>
+
+      <% if (success) { %>
+        <p class="success"><%= success %></p>
+      <% } %>
+
+      <form action="/catways/create" method="post" class="catway-form">
+        <div>
+          <label for="catwayNumber">Numéro de catway</label>
+          <input type="number" id="catwayNumber" name="catwayNumber" required>
+        </div>
+
+        <div>
+          <label for="catwayType">Type</label>
+          <select id="catwayType" name="catwayType" required>
+            <option value="long">long</option>
+            <option value="short">short</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="catwayState">État</label>
+          <input type="text" id="catwayState" name="catwayState" required>
+        </div>
+
+        <button type="submit">Créer le catway</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>Liste des catways</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Numéro</th>
+            <th>Type</th>
+            <th>État</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (catways && catways.length > 0) { %>
+            <% catways.forEach(function(c) { %>
+              <tr>
+                <td><%= c.catwayNumber %></td>
+                <td><%= c.catwayType %></td>
+                <td><%= c.catwayState %></td>
+                <td>
+                  <a href="/catways/<%= c.catwayNumber %>/edit">Modifier</a>
+                  |
+                  <form action="/catways/<%= c.catwayNumber %>/delete" method="post" style="display:inline;">
+                    <button type="submit" onclick="return confirm('Supprimer ce catway ?');">Supprimer</button>
+                  </form>
+                </td>
+              </tr>
+            <% }) %>
+          <% } else { %>
+            <tr>
+              <td colspan="4" style="text-align:center;">Aucun catway trouvé.</td>
+            </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>
